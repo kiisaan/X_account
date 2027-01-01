@@ -5,6 +5,7 @@ Threadsとnoteを使い、AIが調査・制作・投稿・分析を担当する�
 
 - 会社の仕組みと権限: [docs/company.md](docs/company.md)
 - テーマ調査: [docs/research/2027-01-theme.md](docs/research/2027-01-theme.md)
+- 自動投稿の設定手順: [docs/setup.md](docs/setup.md)
 - 報告書: `reports/daily` `reports/weekly` `reports/monthly`
 
 ## 報告書を作る

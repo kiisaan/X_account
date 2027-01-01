@@ -9,12 +9,21 @@ BANNED = ["必ず", "絶対", "霊視", "不幸", "呪", "祟", "稼げ", "儲�
 SLOTS = ["morning", "noon", "night"]
 
 
+def length(text):
+    """Threadsの数え方に合わせ、絵文字はUTF-8のバイト数で数える。"""
+    def size(c):
+        emoji = ord(c) >= 0x1F000 or 0x2600 <= ord(c) <= 0x27BF or 0x2B00 <= ord(c) <= 0x2BFF \
+            or c in "\ufe0f\u200d"
+        return len(c.encode()) if emoji else 1
+    return sum(map(size, text))
+
+
 def check(posts):
     errors = []
     for p in posts:
         for field in ("text", "reply"):
             text = p.get(field) or ""
-            if len(text) > LIMIT:
+            if length(text) > LIMIT:
                 errors.append(f"{p['id']}: {field}が{LIMIT}文字を超えている")
             errors += [f"{p['id']}: 禁止表現「{w}」" for w in BANNED if w in text]
         if not p["text"].strip():
